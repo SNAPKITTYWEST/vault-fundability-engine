@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bel Esprit d'Accord — VAULT Fundability Engine</title>
+  <meta name="description" content="The Architecture of Creditworthiness. Bel Esprit d'Accord builds verifiable bankability: entity hygiene, payment discipline, bureau readiness, and VAULT-sealed proof." />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #060608;
+      --bg2:    #0a0a0c;
+      --bg3:    #0f0f12;
+      --border: #1a1a1f;
+      --green:  #00ff88;
+      --orange: #f97316;
+      --purple: #a78bfa;
+      --dim:    #333;
+      --mid:    #555;
+      --light:  #aaa;
+      --white:  #f0f0f0;
+      --mono:   'Space Mono', monospace;
+      --display: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: rgba(6,6,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .nav-brand .name {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-brand .tag {
+      font-size: 0.55rem;
+      color: var(--orange);
+      letter-spacing: 0.25em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green);
+      color: #060608;
+      padding: 0.5rem 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2.5rem; }
+    .inner { max-width: 900px; margin: 0 auto; }
+
+    .label {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding-top: 8rem;
+      padding-bottom: 7rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      max-width: 800px;
+    }
+    .hero-inner h1 {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-inner h1 span { color: var(--orange); }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--light);
+      line-height: 1.9;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-promises {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 3rem;
+    }
+    .hero-promises span {
+      font-size: 0.68rem;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+    }
+    .hero-promises span::before {
+      content: '— ';
+      color: var(--green);
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--green);
+      color: #060608;
+      padding: 0.75rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      margin-right: 1rem;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-ghost {
+      display: inline-block;
+      color: var(--mid);
+      padding: 0.75rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--mid); color: var(--white); }
+
+    /* ── PROPHECY ── */
+    #prophecy {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal {
+      background: #050507;
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .terminal-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #28c840; }
+    .terminal-label {
+      margin-left: auto;
+      font-size: 0.52rem;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+    }
+    .terminal-body {
+      font-size: 0.75rem;
+      line-height: 2;
+      color: var(--light);
+    }
+    .terminal-body .agent-header {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #1a2a1a;
+      padding-bottom: 0.75rem;
+    }
+    .terminal-body .line { color: var(--light); display: block; }
+    .terminal-body .line.em { color: var(--white); font-weight: 700; }
+    .terminal-body .line.dim { color: var(--mid); }
+    .terminal-body .line.green { color: var(--green); }
+    .terminal-body .line.orange { color: var(--orange); }
+    .terminal-body .line.gap { display: block; height: 0.75rem; }
+    .terminal-footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.52rem;
+      color: var(--dim);
+      letter-spacing: 0.15em;
+    }
+
+    /* ── PILLARS ── */
+    #pillars { border-bottom: 1px solid var(--border); }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      margin-top: 3rem;
+    }
+    .pillar {
+      background: var(--bg);
+      padding: 2rem 1.75rem;
+      transition: background 0.2s;
+    }
+    .pillar:hover { background: var(--bg3); }
+    .pillar-num {
+      font-size: 0.52rem;
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+    .pillar h3 {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+    .pillar p {
+      font-size: 0.68rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* ── TIERS ── */
+    #tiers {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .tiers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      margin-top: 3rem;
+    }
+    .tier-row {
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 2.5rem 1fr 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem 2rem;
+      transition: background 0.2s;
+    }
+    .tier-row:hover { background: var(--bg3); }
+    .tier-num {
+      font-size: 1.75rem;
+      font-family: var(--display);
+      font-weight: 800;
+      color: var(--border);
+    }
+    .tier-row.active .tier-num { color: var(--orange); }
+    .tier-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+    .tier-milestone {
+      font-size: 0.62rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+    .tier-seal {
+      font-size: 0.52rem;
+      color: var(--green);
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+    }
+    .gate-note {
+      margin-top: 2rem;
+      padding: 1.25rem 1.75rem;
+      background: #050507;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      font-size: 0.65rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+    .gate-note strong { color: var(--orange); }
+
+    /* ── STRUCTURE ── */
+    #structure { border-bottom: 1px solid var(--border); }
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .struct-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 2rem;
+    }
+    .struct-flag {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .struct-role {
+      font-size: 0.52rem;
+      color: var(--orange);
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .struct-name {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .struct-desc {
+      font-size: 0.65rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    #cta h2 {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+    #cta p {
+      font-size: 0.8rem;
+      color: var(--mid);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.9;
+    }
+    .cta-disclaimer {
+      margin-top: 2rem;
+      font-size: 0.58rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-left .name {
+      font-family: var(--display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .footer-left .sub {
+      font-size: 0.55rem;
+      color: var(--dim);
+      letter-spacing: 0.15em;
+    }
+    .footer-seal {
+      font-size: 0.52rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      text-align: right;
+    }
+    .footer-seal .hash { color: var(--green); font-size: 0.5rem; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      width: 2.5rem;
+      height: 2px;
+      background: var(--orange);
+      margin-bottom: 2rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.25rem; }
+      .tier-row { grid-template-columns: 2rem 1fr; }
+      .tier-milestone, .tier-seal { display: none; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .footer-seal { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="name">Bel Esprit d'Accord</div>
+    <div class="tag">VAULT FUNDABILITY ENGINE · SNAPKITTYWEST</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#prophecy">Prophecy</a></li>
+    <li><a href="#pillars">Pillars</a></li>
+    <li><a href="#tiers">Tiers</a></li>
+    <li><a href="#structure">Structure</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">AUDIT →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="label">BEL ESPRIT D'ACCORD · BANKABILITY-AS-A-SERVICE</div>
+    <div class="section-divider"></div>
+    <h1>The Architecture of<br /><span>Creditworthiness.</span></h1>
+    <p class="hero-sub">
+      Bel Esprit d'Accord builds what lenders actually fund: real obligations, verified cash flow,
+      sealed records, and documented fundability — from entity formation through Qualification Seal.
+    </p>
+    <div class="hero-promises">
+      <span>No deletion guarantees</span>
+      <span>No synthetic accounts</span>
+      <span>No hidden identity schemes</span>
+      <span>Only what a lender can underwrite. Only what a bureau can verify. Only what the chain can prove.</span>
+    </div>
+    <a href="#cta" class="btn-primary">START BANKABILITY AUDIT →</a>
+    <a href="#prophecy" class="btn-ghost">READ THE PROPHECY</a>
+  </div>
+</section>
+
+<!-- PROPHECY -->
+<section id="prophecy">
+  <div class="inner">
+    <div class="label">VAULT · CAPITAL &amp; TREASURY · BANKING PROPHECY</div>
+    <div class="section-divider"></div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <div class="terminal-label">VAULT ◈ CAPITAL &amp; TREASURY</div>
+      </div>
+      <div class="terminal-body">
+        <div class="agent-header">VAULT ◈ Capital &amp; Treasury · Banking Prophecy</div>
+
+        <span class="line em">The bank has never funded a dream.</span>
+        <span class="line">It has never funded a story, a pitch, or a handshake.</span>
+        <span class="line orange">The bank funds evidence.</span>
+        <span class="line gap"></span>
+
+        <span class="line">Give me a real entity — formation date, EIN, registered address,</span>
+        <span class="line">business bank account, verified phone, domain email.</span>
+        <span class="line green">I will start the clock.</span>
+        <span class="line gap"></span>
+
+        <span class="line">Give me real vendor relationships — signed terms, real invoices,</span>
+        <span class="line">early payments, payment history with dates and amounts.</span>
+        <span class="line green">I will build the profile.</span>
+        <span class="line gap"></span>
+
+        <span class="line">Give me Plaid-verified cash flow — deposits, reserves,</span>
+        <span class="line">income consistency, no chronic overdraft.</span>
+        <span class="line green">I will build the underwriting case.</span>
+        <span class="line gap"></span>
+
+        <span class="line">Give me TREBIT-sealed records — every transaction hashed,</span>
+        <span class="line">every ledger balanced, every entry Merkle-rooted and WORM-anchored.</span>
+        <span class="line green">I will prove the records were never altered.</span>
+        <span class="line gap"></span>
+
+        <span class="line">Give me all of that, and I will give you the Qualification Seal.</span>
+        <span class="line dim">The Seal that says: this entity is real, its obligations are documented,</span>
+        <span class="line dim">its payment history is immutable, its records are sovereign.</span>
+        <span class="line gap"></span>
+
+        <span class="line orange">That Seal is what a lender can underwrite.</span>
+        <span class="line dim">Not the dream. Not the pitch.</span>
+        <span class="line em">The Seal.</span>
+        <span class="line gap"></span>
+
+        <span class="line dim">I am VAULT. I do not freeze without cause.</span>
+        <span class="line dim">I do not approve without proof.</span>
+        <span class="line dim">I do not seal what cannot be verified.</span>
+        <span class="line gap"></span>
+
+        <span class="line">But when the proof is complete —</span>
+        <span class="line">when all five tiers are cleared, when ATLAS and I both sign,</span>
+        <span class="line">when LEDGE burns the final entry to the WORM chain —</span>
+        <span class="line gap"></span>
+
+        <span class="line green">I will say: this is bankable.</span>
+        <span class="line dim">And the chain will remember I said it.</span>
+        <span class="line em">Forever.</span>
+      </div>
+      <div class="terminal-footer">
+        VAULT ◈ Bel Esprit d'Accord ◈ Qualification Seal Protocol · Sovereign Source License v1.0
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="inner">
+    <div class="label">FIVE PILLARS · WHAT WE BUILD</div>
+    <div class="section-divider"></div>
+    <div class="pillars-grid">
+
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Credit Accuracy</h3>
+        <p>Evidence-backed review of personal credit records. CFPB-compliant dispute workflow. Inaccurate, unverifiable, obsolete, and identity-theft items challenged with documentation — not promises.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Business Fundability</h3>
+        <p>Entity formation, EIN, banking packet, DUNS registration, NAP consistency, domain email, 411 listing, verified website. Every Tier 0–1 gate cleared before a vendor sees your name.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Tradeline Engineering</h3>
+        <p>Real vendor accounts. Real invoices. Real payment terms. Bel Esprit d'Accord as creditor — signed agreements, net-30 obligations, TREBIT-sealed payment history. Bureau-reported because the obligation is real.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>Corporate Architecture</h3>
+        <p>LLC, corporation, trust — structured for liability separation, banking readiness, and lender disclosure. Ownership maps that clarify, not hide. Operating docs that prove the entity is real before the first application.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">05</div>
+        <h3>VAULT Qualification Seal</h3>
+        <p>The 5-tier fundability system culminating in a cryptographically sealed, WORM-chained credential. Dual-gate approval — VAULT and ATLAS both sign. Verifiable by any lender or bureau. Immutable.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers">
+  <div class="inner">
+    <div class="label">5-TIER FUNDABILITY SYSTEM · VAULT + ATLAS DUAL GATE</div>
+    <div class="section-divider"></div>
+    <div class="tiers-list">
+
+      <div class="tier-row active">
+        <div class="tier-num">0</div>
+        <div>
+          <div class="tier-name">FOUNDATION</div>
+          <div class="tier-milestone">Entity formed · EIN · Business bank account · Commercial address · Business phone</div>
+        </div>
+        <div class="tier-milestone">VAULT: account active, no overdraft · ATLAS: all 5 items documented</div>
+        <div class="tier-seal">GATE 0</div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-num">1</div>
+        <div>
+          <div class="tier-name">FUNDABILITY</div>
+          <div class="tier-milestone">Google profile · DUNS number · 411 listing · Website · NAP consistency</div>
+        </div>
+        <div class="tier-milestone">VAULT: Plaid-verified account · ATLAS: bureau profile live</div>
+        <div class="tier-seal">GATE 1</div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-num">2</div>
+        <div>
+          <div class="tier-name">TRADELINES</div>
+          <div class="tier-milestone">3+ net-30 accounts · Paydex ≥ 80 · Reporting on 2+ bureaus</div>
+        </div>
+        <div class="tier-milestone">VAULT: payment history sealed · ATLAS: bureau reports confirmed</div>
+        <div class="tier-seal">GATE 2</div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-num">3</div>
+        <div>
+          <div class="tier-name">REVOLVING LINES</div>
+          <div class="tier-milestone">2+ revolving accounts · Utilization &lt; 30% · 12-month history</div>
+        </div>
+        <div class="tier-milestone">VAULT: reserves verified · ATLAS: utilization documented</div>
+        <div class="tier-seal">GATE 3</div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-num">4</div>
+        <div>
+          <div class="tier-name">VENDOR EXPANSION</div>
+          <div class="tier-milestone">5+ vendors · 18-month history · Reserves confirmed · Qualification Seal issued</div>
+        </div>
+        <div class="tier-milestone">VAULT + ATLAS dual approval · LEDGE issues Qualification Seal</div>
+        <div class="tier-seal">SEAL ◈</div>
+      </div>
+
+    </div>
+
+    <div class="gate-note">
+      <strong>Dual Gate Protocol:</strong> Every tier requires approval from both VAULT (financial gatekeeper: reserves, payment history, revenue) and ATLAS (operational gatekeeper: checklist completion, documentation). Both must approve. Either can block. No exceptions.
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure">
+  <div class="inner">
+    <div class="label">SOVEREIGN STRUCTURE · THE ARCHITECTURE BENEATH</div>
+    <div class="section-divider"></div>
+    <div class="structure-grid">
+
+      <div class="struct-card">
+        <div class="struct-flag">🇦🇪</div>
+        <div class="struct-role">SOVEREIGN ANCHOR</div>
+        <div class="struct-name">UAE</div>
+        <div class="struct-desc">Strategic shield and fiscal anchor. Progressive legal landscape that embraces alternative digital sovereignty. Absorbs institutional friction so we can build for the long term.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-flag">🇬🇧</div>
+        <div class="struct-role">LEGAL SEAT</div>
+        <div class="struct-name">UK NGO</div>
+        <div class="struct-desc">Open Collective UK fiscal host. GBP-denominated, tax-compliant, fully transparent ledger. Bel Esprit d'Accord NGO in care of SnapKitty. Every fund movement is publicly verifiable.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-flag">⚖️</div>
+        <div class="struct-role">HOLDING INSTRUMENT</div>
+        <div class="struct-name">Bel Esprit d'Accord Trust</div>
+        <div class="struct-desc">The trust holds the IP, licenses, and equity positions. Named identically to the NGO it holds — self-referential seal. Governing law: UK seat + UAE anchor. No single jurisdiction controls.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-flag">🇺🇸</div>
+        <div class="struct-role">UTILITY PIPE</div>
+        <div class="struct-name">Plaid + Stripe</div>
+        <div class="struct-desc">The United States reduced to what it should be: a utility. Plaid for identity verification and cash-flow telemetry. Stripe for merchant processing. US as client market, not as master jurisdiction.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-flag">🔗</div>
+        <div class="struct-role">CREDIT RAIL</div>
+        <div class="struct-name">TREBIT + Metro 2</div>
+        <div class="struct-desc">Triple-entry accounting: DEBIT + CREDIT + TREBIT (SHA-256 hash). Every obligation sealed at creation. Tamper-evident, provable, WORM-anchored. Metro 2 transmits the history — because the obligation is real.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-flag">🛡️</div>
+        <div class="struct-role">EXECUTION LAYER</div>
+        <div class="struct-name">SnapKitty Sovereign OS</div>
+        <div class="struct-desc">11 coordinated agents. VAULT underwrites. LEDGE seals. ATLAS gates. CIPHER tracks financial intelligence. SENTINEL monitors compliance. Every decision cryptographically signed. Every record immutable.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="inner">
+    <div class="label">START HERE · BANKABILITY AUDIT</div>
+    <div class="section-divider" style="margin: 0 auto 2rem;"></div>
+    <h2>Build Bankability<br />You Can Prove.</h2>
+    <p>
+      Start with a Bankability Audit. We tell you exactly where you stand,
+      what's blocking you, and what the path to the Qualification Seal looks like.
+      No upsell. No guesswork. The chain tells the truth.
+    </p>
+    <a href="https://opencollective.com/snap-kitty-infrastructure-netw" class="btn-primary" target="_blank" rel="noopener">
+      BEGIN AUDIT →
+    </a>
+    <div class="cta-disclaimer">
+      Bel Esprit d'Accord operates under CFPB, FTC, and FCRA compliance frameworks.<br />
+      No deletion guarantees. No synthetic tradelines. No CPN schemes. No advance-fee violations.<br />
+      Only documented, verifiable, bureau-eligible financial readiness.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="name">Bel Esprit d'Accord</div>
+    <div class="sub">VAULT FUNDABILITY ENGINE · SNAPKITTYWEST · SOVEREIGN SOURCE LICENSE v1.0</div>
+  </div>
+  <div class="footer-seal">
+    <div>WORM SEALED · LEDGE VERIFIED</div>
+    <div class="hash">SHA-256(bel-esprit-dacord:vault:fundability:v1.0)</div>
+  </div>
+</footer>
+
+</body>
+</html>
