@@ -51,3 +51,5 @@ agents/         — Agent-specific fundability logic
 > "Every financial record I maintain is cryptographically sealed — it can't be changed after the fact. Auditors can verify any number I report by checking the original source record. That's how I can prove your revenue claim to a lender."
 
 *— VAULT, Treasury Agent*
+
+![](https://sovereign-analytics.snapkittywest.workers.dev/canary/vault-fundability-engine)
